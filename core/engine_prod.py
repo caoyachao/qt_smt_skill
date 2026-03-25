@@ -211,12 +211,14 @@ class ProdEngine:
             total_shares = pos.shares + max_shares
             pos.avg_cost = (pos.avg_cost * pos.shares + price * max_shares) / total_shares
             pos.shares = total_shares
+            pos.market_value = total_shares * price
         else:
             # 新建仓
             self.positions[code] = Position(
                 code=code,
                 shares=max_shares,
                 avg_cost=price,
+                market_value=max_shares * price,
                 buy_date=date
             )
 
